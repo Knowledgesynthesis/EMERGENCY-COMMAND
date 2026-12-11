@@ -46,7 +46,7 @@ export default function AclsLoop() {
     ? shocks === 0 ? `${round(Math.min(2 * kg, 200))} J (2 J/kg)` : `${round(Math.min(4 * kg, 200))} J (4 J/kg; later shocks ≥ 4, max 10 J/kg or adult dose)`
     : '200 J biphasic (or device maximum)';
   const epiDose = peds ? `${round(Math.min(0.01 * kg, 1), 2)} mg (0.1 mL/kg of 0.1 mg/mL)` : '1 mg';
-  const amioDose = peds ? `${round(Math.min(5 * kg, 300))} mg` : antiarr === 0 ? '300 mg' : '150 mg';
+  const amioDose = peds ? `${round(Math.min(5 * kg, antiarr === 0 ? 300 : 150))} mg (5 mg/kg)` : antiarr === 0 ? '300 mg' : '150 mg';
 
   const startCpr = () => {
     if (cpr) return;

@@ -10,7 +10,7 @@ export const sources: Source[] = [
     id: 'acs2025',
     short: 'ACC/AHA ACS 2025',
     full: 'Rao SV, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. Circulation / J Am Coll Cardiol. 2025.',
-    url: 'https://www.acc.org/About-ACC/Press-Releases/2025/02/28/17/51/ACC-AHA-Issue-New-Acute-Coronary-Syndromes-Guideline',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/40013746/',
   },
   {
     id: 'udmi4',
@@ -92,6 +92,36 @@ export const sources: Source[] = [
     short: 'AHA CPR & ECC 2025',
     full: 'American Heart Association. 2025 Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025.',
     url: 'https://cpr.heart.org/-/media/CPR-Files/2025-documents-for-cpr-heart-edits-posting/Resuscitation-Science/252500_Hghlghts_2025ECCGuidelines.pdf',
+  },
+  {
+    id: 'aclsalg2025',
+    short: 'AHA 2025 adult cardiac arrest algorithm',
+    full: 'American Heart Association. Adult Cardiac Arrest Algorithm, 2025 (text version).',
+    url: 'https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Accessible/Algorithm-ACLS-CA-LngDscrp-250725-Ed.pdf?sc_lang=en',
+  },
+  {
+    id: 'palsalg2025',
+    short: 'AHA 2025 pediatric cardiac arrest algorithm',
+    full: 'American Heart Association. Pediatric Cardiac Arrest Algorithm, 2025; and Part 8: Pediatric Advanced Life Support, 2025 Guidelines.',
+    url: 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-advanced-life-support',
+  },
+  {
+    id: 'neffy',
+    short: 'neffy (epinephrine nasal spray) FDA label',
+    full: 'ARS Pharmaceuticals. neffy (epinephrine nasal spray) prescribing information, 2025.',
+    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/214697s003lbl.pdf',
+  },
+  {
+    id: 'childrensmn',
+    short: "Children's Minnesota anaphylaxis guideline 2024",
+    full: "Children's Minnesota. Anaphylaxis clinical guideline (rev. 07/2024): epinephrine infusion 0.05–0.1 mcg/kg/min, glucagon 20–30 mcg/kg (max 1 mg).",
+    url: 'https://www.childrensmn.org/References/CDS/anaphylaxis-clinical-guideline.pdf',
+  },
+  {
+    id: 'txapeds',
+    short: 'Pediatric TXA dosing (RCT, 2026)',
+    full: 'Efficacy and safety of tranexamic acid in pediatric patients with isolated traumatic brain injury: a randomized controlled trial. J Pharm Pharm Sci. 2026. 15 mg/kg (max 1 g) then 2 mg/kg/h for 8 h, the dose the RCPCH also uses.',
+    url: 'https://doi.org/10.3389/jpps.2026.17760',
   },
   {
     id: 'analgesia',

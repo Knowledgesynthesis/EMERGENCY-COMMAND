@@ -259,11 +259,11 @@ export const modules: Module[] = [
     ],
     kids: [
       'Weight-based IM dose: 0.01 mg/kg, max 0.3 mg. Switch auto-injector to 0.3 mg at about 25 kg.',
-      'Intranasal epinephrine spray is FDA-approved (2 mg ≥ 30 kg; 1 mg 15–< 30 kg) as an alternative for home use.',
+      'Intranasal epinephrine spray (neffy) is FDA-approved from age 4 and 15 kg: 1 mg for 15–< 30 kg, 2 mg for ≥ 30 kg; a second dose in the same nostril after 5 min if needed.',
       'Infants may show only vomiting, lethargy or pallor.',
     ],
     visuals: ['anaCriteria', 'epiDose'],
-    sources: ['ana2023', 'wao2020'],
+    sources: ['ana2023', 'wao2020', 'neffy', 'childrensmn'],
   },
 
   // ───────────────────────────── Status epilepticus
@@ -427,7 +427,7 @@ export const modules: Module[] = [
       'Patterns that suggest abuse: bruising to torso, ears or neck in a child < 4 y, or any bruise in a baby < 4 months (TEN-4-FACESp).',
     ],
     visuals: ['primarySurvey', 'hemorrhage', 'gcs'],
-    sources: ['atls11', 'crash2', 'btf4'],
+    sources: ['atls11', 'crash2', 'btf4', 'txapeds'],
   },
 
   // ───────────────────────────── Cardiac arrest
@@ -455,14 +455,14 @@ export const modules: Module[] = [
       { k: 'Depth', v: 'Adult ≥ 5 cm (≤ 6 cm); child ≥ ⅓ chest (~5 cm); infant ~4 cm' },
       { k: 'Pauses', v: '< 10 s' },
       { k: 'Epinephrine', v: '1 mg every 3–5 min (child 0.01 mg/kg, max 1 mg)' },
-      { k: 'Amiodarone', v: '300 mg, then 150 mg (child 5 mg/kg, max 300)' },
+      { k: 'Amiodarone', v: '300 mg, then 150 mg (child 5 mg/kg: max 300 mg, then 150 mg)' },
       { k: 'Post-ROSC', v: 'MAP ≥ 65 · SpO₂ 90–98% · temperature control ≥ 36 h' },
     ],
     drugs: [
       { name: 'Epinephrine', adult: '1 mg IV/IO every 3–5 min', peds: '0.01 mg/kg IV/IO (0.1 mL/kg of 0.1 mg/mL), max 1 mg' },
-      { name: 'Amiodarone', adult: '300 mg, then 150 mg', peds: '5 mg/kg, max 300 mg; may repeat twice' },
+      { name: 'Amiodarone', adult: '300 mg, then 150 mg', peds: '5 mg/kg (max 300 mg), up to 3 doses; repeat doses max 150 mg' },
       { name: 'Lidocaine', adult: '1–1.5 mg/kg, then 0.5–0.75 mg/kg', peds: '1 mg/kg' },
-      { name: 'Defibrillation', adult: 'Biphasic 120–200 J (device-specific), then same or higher', peds: '2 J/kg, then 4 J/kg, then ≥ 4 J/kg (max 10 J/kg or adult dose)' },
+      { name: 'Defibrillation', adult: 'Biphasic 120–200 J (device-specific), then same or higher', peds: '2 J/kg (2–4 J/kg is reasonable), then 4 J/kg, then ≥ 4 J/kg (max 10 J/kg or adult dose)' },
     ],
     escalate: [
       { when: 'ROSC with STEMI', to: 'Emergency angiography' },
@@ -482,7 +482,7 @@ export const modules: Module[] = [
       'After ROSC keep systolic and mean BP above the 10th percentile for age.',
     ],
     visuals: ['acls'],
-    sources: ['aha2025'],
+    sources: ['aha2025', 'aclsalg2025', 'palsalg2025'],
   },
 ];
 

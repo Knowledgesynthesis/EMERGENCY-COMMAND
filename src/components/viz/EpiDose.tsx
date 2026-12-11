@@ -12,8 +12,8 @@ export default function EpiDose() {
   const capped = raw > cap;
 
   const auto = kg < 7.5 ? 'Below 7.5 kg: draw up 0.01 mg/kg from the vial' : kg < 15 ? '0.1 mg auto-injector (7.5–15 kg), or 0.15 mg if 0.1 mg is unavailable' : kg < 25 ? '0.15 mg auto-injector' : kg < 30 ? '0.15 mg, or 0.3 mg is reasonable from 25 kg' : '0.3 mg auto-injector';
-  const nasal = kg >= 30 ? '2 mg nasal spray (≥ 30 kg)' : kg >= 15 ? '1 mg nasal spray (15–< 30 kg)' : 'Not approved under 15 kg';
-  const infusion = who === 'child' ? `0.1–1 mcg/kg/min = ${round(0.1 * kg, 1)}–${round(1 * kg, 1)} mcg/min` : '1–10 mcg/min, titrated to BP and symptoms';
+  const nasal = kg >= 30 ? '2 mg nasal spray (≥ 30 kg)' : kg >= 15 ? '1 mg nasal spray (15–< 30 kg, age 4 or older)' : 'Not approved under 15 kg or under age 4';
+  const infusion = who === 'child' ? `Start 0.05–0.1 mcg/kg/min = ${round(0.05 * kg, 2)}–${round(0.1 * kg, 2)} mcg/min, titrate` : '1–10 mcg/min, titrated to BP and symptoms';
 
   // Syringe: 1 mL barrel
   const fill = Math.min(1, ml) * 160;
