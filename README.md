@@ -1,132 +1,37 @@
 # Emergency Command
 
-A mobile-first, offline-capable emergency medical training platform that teaches rapid pattern recognition, ABCs, initial stabilization, early diagnostic steps, critical escalation, and disposition reasoning for the most urgent presentations in acute care.
+Interactive training for the first hour of eight time-critical emergencies, built for visual learners and current to the 2025–2026 guidelines.
 
-## Features
+**Live:** https://emergency-command.vercel.app
 
-- **Emergency Conditions**: Comprehensive coverage of time-critical emergencies including:
-  - Acute Coronary Syndrome (ACS/MI)
-  - Stroke (ischemic & hemorrhagic)
-  - Sepsis & Septic Shock
-  - Anaphylaxis
-  - Status Epilepticus
-  - Acute Abdomen
-  - Trauma (Primary Survey)
+## What's inside
 
-- **Three-Panel Learning System**:
-  - Panel A: Immediate Stabilization (ABCs)
-  - Panel B: Initial Diagnostic Steps
-  - Panel C: Critical Management & Escalation
+| Module | Interactive tools |
+|---|---|
+| Acute coronary syndrome | 12-lead ECG reader with culprit-artery map and self-test; PCI vs fibrinolysis planner |
+| Acute ischemic stroke | Lysis/thrombectomy decision map (time, NIHSS, vessel, ASPECTS, BP, glucose); arterial territory localizer |
+| Sepsis and septic shock | Septic shock resuscitation simulator graded on the SSC 2026 bundle; shock-type finder from exam and POCUS |
+| Anaphylaxis | WAO criteria body map; weight-based epinephrine finder (IM, auto-injector, intranasal, infusion) |
+| Status epilepticus | Running seizure clock with weight-based benzodiazepine and second-line doses |
+| Acute abdomen | Region map with can't-miss differentials adapted to pregnancy, age and stability |
+| Trauma | xABCDE sequence game; hemorrhage simulator (class, shock index, TXA, MTP); GCS builder |
+| Cardiac arrest | VF / PEA / asystole megacode with time-stamped grading, adult and pediatric doses |
 
-- **Red Flag Recognition**: Learn to identify high-risk symptoms requiring immediate action
-- **Case Simulations**: Practice emergency decision-making (Coming Soon)
-- **Assessments**: Test knowledge with evidence-based questions (Coming Soon)
-- **Offline-Ready**: Full functionality without internet connection
-- **Dark Mode**: Easy on the eyes during long study sessions
+Plus: 7 branching cases with a live monitor, a 40-question mastery check (an item counts as mastered after two correct answers in a row), a timed red-flag sprint, spaced review of missed items, and a weight-based dose calculator with caps. Works offline after the first visit and updates itself when a new version is deployed.
 
-## Tech Stack
+## Sources
 
-- **Frontend**: React 18 + TypeScript
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS + shadcn/ui components
-- **State Management**: Zustand
-- **Routing**: React Router v6
-- **Offline Support**: Service Worker + IndexedDB
-- **Charts**: Recharts (for future vitals displays)
+ACC/AHA ACS 2025 · AHA/ASA acute ischemic stroke 2026 · Surviving Sepsis Campaign 2026 · Phoenix pediatric sepsis criteria · WAO 2020 and AAAAI/ACAAI anaphylaxis practice parameter 2023 · AES 2016 and ESETT · ATLS 11th edition · CRASH-2 · Brain Trauma Foundation · AHA 2025 CPR and ECC. Full list on the Sources page in the app.
 
-## Getting Started
+For clinician education; check doses against local protocols.
 
-### Prerequisites
-
-- Node.js 18+ and npm
-
-### Installation
+## Development
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+npm ci
+npm run dev       # http://localhost:5173
+npm run build     # type-check + production build
+npm run lint
 ```
 
-## Clinical Guidelines
-
-This app is based on current evidence-based guidelines including:
-- AHA/ACC STEMI Guidelines
-- AHA/ASA Stroke Guidelines
-- ACLS protocols
-- ATLS (Advanced Trauma Life Support) protocols
-- Surviving Sepsis Campaign guidelines
-- World Allergy Organization Anaphylaxis Guidelines
-
-## Educational Disclaimer
-
-**IMPORTANT**: This application is for educational purposes only. It should NOT be used for actual clinical decision-making. Always:
-- Follow your institution's specific protocols
-- Consult with attending physicians
-- Use clinical judgment based on individual patient circumstances
-- Reference current guidelines and literature
-
-## Development Roadmap
-
-### MVP (Current)
-- ✅ 7 core emergency conditions
-- ✅ Comprehensive stabilization protocols
-- ✅ Red flag identification
-- ✅ Time-critical targets
-- ✅ Offline support
-
-### Milestone 1
-- [ ] Interactive case simulations
-- [ ] Red flag recognition trainer
-- [ ] Assessment modules with rationales
-
-### Milestone 2
-- [ ] Expanded conditions (shock types, OB/GYN emergencies, pediatric emergencies)
-- [ ] User progress tracking
-- [ ] Adaptive learning pathways
-
-### Milestone 3
-- [ ] Complex multi-case simulations
-- [ ] Team-based scenarios
-- [ ] Performance analytics
-
-## Architecture
-
-```
-src/
-├── components/
-│   ├── ui/              # Reusable UI components
-│   ├── layout/          # Layout components (Header, Sidebar)
-│   ├── conditions/      # Condition-specific components
-│   └── ...
-├── pages/               # Page components
-├── data/                # Clinical data and content
-├── lib/                 # Utilities and helpers
-├── store/               # Zustand state management
-├── types/               # TypeScript type definitions
-└── styles/              # Global styles
-```
-
-## Contributing
-
-This is an educational project. Contributions are welcome, especially:
-- Clinical content review by emergency medicine, critical care, and specialty physicians
-- Additional case scenarios
-- UI/UX improvements
-- Accessibility enhancements
-
-## License
-
-This project is for educational use. Clinical content should be verified against current guidelines before use.
-
-## Acknowledgments
-
-Built with guidance from emergency medicine, critical care, neurology, cardiology, and trauma surgery principles. Special thanks to all the educators and clinicians who contribute to open medical education.
+React 18, TypeScript, Vite, Tailwind, Zustand, vite-plugin-pwa. Content lives in `src/content/`, interactive tools in `src/components/viz/`.

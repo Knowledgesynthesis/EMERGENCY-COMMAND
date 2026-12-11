@@ -1,66 +1,37 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout } from '@/components/layout/Layout';
-import { HomePage } from '@/pages/HomePage';
-import { ConditionsPage } from '@/pages/ConditionsPage';
-import { ConditionDetailPage } from '@/pages/ConditionDetailPage';
-import { CasesPage } from '@/pages/CasesPage';
-import { RedFlagsPage } from '@/pages/RedFlagsPage';
-import { AssessmentsPage } from '@/pages/AssessmentsPage';
-import { GlossaryPage } from '@/pages/GlossaryPage';
-import { SettingsPage } from '@/pages/SettingsPage';
-import { useStore } from '@/store';
-import { initializeUserProgress } from '@/store';
-import { conditions } from '@/data/conditions';
-import { cases } from '@/data/cases';
-import { assessments } from '@/data/assessments';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AppShell } from '@/components/layout/AppShell';
+import Home from '@/pages/Home';
 
-function App() {
-  const { theme, setConditions, setCases, setAssessments } = useStore();
+const ModulePage = lazy(() => import('@/pages/ModulePage'));
+const Lab = lazy(() => import('@/pages/Lab'));
+const Cases = lazy(() => import('@/pages/Cases'));
+const Drill = lazy(() => import('@/pages/Drill'));
+const Doses = lazy(() => import('@/pages/Doses'));
+const Sources = lazy(() => import('@/pages/Sources'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
-  useEffect(() => {
-    // Apply theme to document
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
+const Loading = () => <div className="h-64 animate-pulse rounded-xl bg-muted" />;
 
-  useEffect(() => {
-    // Initialize user progress if needed
-    initializeUserProgress();
-
-    // Load conditions data
-    setConditions(conditions);
-    setCases(cases);
-    setAssessments(assessments);
-
-    // Set up online/offline listeners
-    const handleOnline = () => useStore.getState().setOfflineMode(false);
-    const handleOffline = () => useStore.getState().setOfflineMode(true);
-
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-
-    return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, [setConditions, setCases, setAssessments]);
-
+export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="conditions" element={<ConditionsPage />} />
-          <Route path="conditions/:id" element={<ConditionDetailPage />} />
-          <Route path="cases" element={<CasesPage />} />
-          <Route path="red-flags" element={<RedFlagsPage />} />
-          <Route path="assessments" element={<AssessmentsPage />} />
-          <Route path="glossary" element={<GlossaryPage />} />
-          <Route path="settings" element={<SettingsPage />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={<Loading />}>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<Home />} />
+            <Route path="learn/:id" element={<ModulePage />} />
+            <Route path="lab" element={<Lab />} />
+            <Route path="lab/:tool" element={<Lab />} />
+            <Route path="cases" element={<Cases />} />
+            <Route path="cases/:id" element={<Cases />} />
+            <Route path="drill" element={<Drill />} />
+            <Route path="doses" element={<Doses />} />
+            <Route path="sources" element={<Sources />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
-
-export default App;

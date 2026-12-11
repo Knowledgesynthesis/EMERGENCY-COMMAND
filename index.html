@@ -2,26 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Emergency Command - Master emergency stabilization, escalation, and early management for time-critical presentations" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Interactive, guideline-based training for the first minutes of ACS, stroke, sepsis, anaphylaxis, status epilepticus, the acute abdomen, trauma and cardiac arrest." />
     <meta name="theme-color" content="#0f172a" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
-    <title>Emergency Command - Emergency Medical Training Platform</title>
+    <title>Emergency Command</title>
     <script>
-      // Apply theme immediately to prevent flash
-      (function() {
+      (function () {
         try {
-          const stored = localStorage.getItem('emergency-command-storage');
-          const theme = stored ? JSON.parse(stored).state?.theme : 'dark';
-          if (theme === 'dark') {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {
-          // Default to dark mode if error
-          document.documentElement.classList.add('dark');
-        }
+          var s = localStorage.getItem('emergency-command-v2');
+          var t = s ? JSON.parse(s).state.theme : 'dark';
+          if (t !== 'light') document.documentElement.classList.add('dark');
+        } catch (e) { document.documentElement.classList.add('dark'); }
       })();
     </script>
   </head>
