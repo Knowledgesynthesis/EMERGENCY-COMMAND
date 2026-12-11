@@ -17,8 +17,8 @@ function Timeline({ m }: { m: Module }) {
   return (
     <div>
       <div className="relative flex">
-        <div className="absolute left-0 right-0 top-4 h-1 rounded-full bg-muted" />
-        <div className="absolute left-0 top-4 h-1 rounded-full bg-primary transition-all duration-500" style={{ width: `${(active / Math.max(1, m.timeline.length - 1)) * 100}%` }} />
+        <div className="absolute top-4 h-1 rounded-full bg-muted" style={{ left: `${50 / m.timeline.length}%`, right: `${50 / m.timeline.length}%` }} />
+        <div className="absolute top-4 h-1 rounded-full bg-primary transition-all duration-500" style={{ left: `${50 / m.timeline.length}%`, width: `${(active / m.timeline.length) * 100}%` }} />
         {m.timeline.map((s, i) => (
           <button key={s.label} onClick={() => setActive(i)} className="relative z-10 flex flex-1 flex-col items-center gap-1 text-center">
             <span className={cn('flex h-9 w-9 items-center justify-center rounded-full border-2 text-sm font-bold transition-all', i <= active ? 'border-primary bg-primary text-primary-foreground' : 'border-muted-foreground/30 bg-card')}>{i + 1}</span>

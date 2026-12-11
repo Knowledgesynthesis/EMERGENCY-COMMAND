@@ -168,7 +168,7 @@ export default function AclsLoop() {
         {log.map((l, i) => (
           <div key={i} className={cn('flex gap-2', i === 0 && 'pop')}>
             <span className="kbd-num w-10 shrink-0 text-muted-foreground">{fmtClock(l.t)}</span>
-            <Chip tone={l.tone}>{l.tone === 'green' ? 'good' : l.tone === 'red' ? 'error' : l.tone === 'amber' ? 'timing' : 'info'}</Chip>
+            <Chip tone={l.tone} className="h-fit shrink-0">{l.tone === 'green' ? 'good' : l.tone === 'red' ? 'error' : l.tone === 'amber' ? 'timing' : 'info'}</Chip>
             <span>{l.text}</span>
           </div>
         ))}
