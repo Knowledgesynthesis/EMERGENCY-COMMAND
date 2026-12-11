@@ -30,7 +30,7 @@ export default function SeizureClock() {
   const phase = phases.find((p) => min >= p.from && min < p.to) ?? phases[3];
   const add = (text: string, tone: 'green' | 'amber' | 'red') => setLog((l) => [{ t: sec, text, tone }, ...l]);
 
-  const benzoDose = kg >= 40 ? 'Midazolam 10 mg IM' : kg >= 13 ? 'Midazolam 5 mg IM' : `Midazolam ${round(Math.min(0.2 * kg, 10), 1)} mg IN or ${round(Math.min(0.3 * kg, 10), 1)} mg buccal`;
+  const benzoDose = kg >= 40 ? 'Midazolam 10 mg IM' : kg >= 13 ? 'Midazolam 5 mg IM' : `Midazolam ${round(Math.min(0.2 * kg, 10), 1)} mg IN or buccal (0.2 mg/kg)`;
   const ivBenzo = `Lorazepam ${round(Math.min(0.1 * kg, 4), 1)} mg IV`;
 
   const giveBenzo = () => {

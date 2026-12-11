@@ -24,7 +24,7 @@ export default function ReperfusionPlanner() {
   } else if (contra) {
     plan = { tone: 'amber', title: 'Transfer for PCI despite the delay', body: 'Fibrinolysis is contraindicated, so PCI is the only reperfusion option. Every 30 min of delay raises mortality: shorten the transfer however you can.' };
   } else {
-    plan = { tone: 'red', title: 'Fibrinolysis within 30 min, then transfer', body: `PCI would take ~${pciTime} min (> 120). Give tenecteplase (weight-based; half dose ≥ 75 y), clopidogrel and anticoagulation, then transfer for angiography within 2–24 h, or immediately if reperfusion fails (< 50% ST resolution at 60–90 min).` };
+    plan = { tone: 'red', title: 'Fibrinolysis within 30 min, then transfer', body: `PCI would take ~${pciTime} min (> 120). Give weight-based tenecteplase, clopidogrel (300 mg; 75 mg if > 75 y) and anticoagulation (enoxaparin with no IV bolus and 0.75 mg/kg if ≥ 75 y), then transfer for angiography within 2–24 h, or immediately if reperfusion fails (< 50% ST resolution at 60–90 min).` };
   }
 
   const scale = 180;

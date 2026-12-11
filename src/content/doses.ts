@@ -15,8 +15,8 @@ export interface DoseRule {
 export const doseRules: DoseRule[] = [
   { drug: 'Epinephrine IM', use: 'Anaphylaxis', module: 'anaphylaxis', perKg: 0.01, unit: 'mg', max: 0.5, childMax: 0.3, conc: { perMl: 1, label: '1 mg/mL' }, note: 'Max 0.3 mg in children, 0.5 mg in adults. Thigh.' },
   { drug: 'Epinephrine IV/IO', use: 'Cardiac arrest', module: 'arrest', perKg: 0.01, unit: 'mg', max: 1, conc: { perMl: 0.1, label: '0.1 mg/mL' }, note: 'Every 3–5 min.' },
-  { drug: 'Amiodarone', use: 'Shock-refractory VF/pVT', module: 'arrest', perKg: 5, unit: 'mg', max: 300 },
-  { drug: 'Defibrillation (1st)', use: 'VF/pVT', module: 'arrest', perKg: 2, unit: 'J', max: 200, note: 'Then 4 J/kg; max 10 J/kg or adult dose.' },
+  { drug: 'Amiodarone', use: 'Shock-refractory VF/pVT', module: 'arrest', perKg: 5, unit: 'mg', max: 300, note: 'Up to 3 doses; repeat doses max 150 mg.' },
+  { drug: 'Defibrillation (1st)', use: 'VF/pVT', module: 'arrest', perKg: 2, unit: 'J', max: 200, note: '2–4 J/kg is reasonable first. Then 4 J/kg; max 10 J/kg or adult dose.' },
   { drug: 'Midazolam IM/IN', use: 'Status epilepticus', module: 'seizure', perKg: 0.2, unit: 'mg', max: 10, conc: { perMl: 5, label: '5 mg/mL' } },
   { drug: 'Lorazepam IV', use: 'Status epilepticus', module: 'seizure', perKg: 0.1, unit: 'mg', max: 4, conc: { perMl: 2, label: '2 mg/mL' } },
   { drug: 'Levetiracetam IV', use: 'Status epilepticus, 2nd line', module: 'seizure', perKg: 60, unit: 'mg', max: 4500 },
