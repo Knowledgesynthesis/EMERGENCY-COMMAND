@@ -96,7 +96,7 @@ export default function SeizureClock() {
         <div className="max-h-52 space-y-1 overflow-y-auto rounded-lg border p-2 text-sm">
           {log.length === 0 && <div className="text-muted-foreground">Start the clock, then act. Feedback appears here.</div>}
           {log.map((l, i) => (
-            <div key={i} className={cn('flex gap-2', i === 0 && 'pop')}><span className="kbd-num w-10 shrink-0 text-muted-foreground">{fmtClock(l.t)}</span><Chip tone={l.tone}>{l.tone === 'green' ? 'ok' : l.tone === 'amber' ? 'hmm' : 'late'}</Chip><span>{l.text}</span></div>
+            <div key={i} className={cn('flex gap-2', i === 0 && 'pop')}><span className="kbd-num w-10 shrink-0 text-muted-foreground">{fmtClock(l.t)}</span><Chip tone={l.tone} className="h-fit shrink-0">{l.tone === 'green' ? 'ok' : l.tone === 'amber' ? 'hmm' : 'late'}</Chip><span>{l.text}</span></div>
           ))}
         </div>
       </div>
